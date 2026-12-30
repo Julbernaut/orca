@@ -61,6 +61,7 @@ import { sharedBotHostsApi } from './api/shared-bot-hosts-bridge'
 import { avatarGenerationApi } from './api/avatar-generation-bridge'
 import { skillsApi } from './api/skills/skills-bridge'
 import { petApi } from './api/pets/pet-bridge'
+import { botCallApi } from './api/bot-call-bridge'
 import { petWindowApi } from './api/pets/pet-window-bridge'
 import { appIconApi } from './api/window-ui/app-icon-bridge'
 import { browserPasswordsApi } from './api/browser/browser-passwords-bridge'
@@ -185,6 +186,7 @@ const api = {
   avatarGeneration: avatarGenerationApi,
   skills: skillsApi,
   pet: petApi,
+  botCall: botCallApi,
   petWindow: petWindowApi,
   appIcon: appIconApi,
   browser: browserApi,

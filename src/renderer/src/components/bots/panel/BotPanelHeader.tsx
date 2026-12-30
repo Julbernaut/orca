@@ -1,7 +1,9 @@
 // The top of a bot's Activity tab: its picture (edited in place), name, what it is doing now or does next,
 // and its settings.
 import { useMemo } from 'react'
-import { Copy, MoreHorizontal, Pause, Play, Settings, Share2, UserPlus } from 'lucide-react'
+import { Copy, MoreHorizontal, Pause, Phone, Play, Settings, Share2, UserPlus } from 'lucide-react'
+import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
+import { parseBotAvatar } from '../../../../../shared/bot-avatar'
 import { toast } from 'sonner'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import { Button } from '@/components/ui/button'
@@ -260,8 +262,37 @@ function BotPanelHeaderActions({
   const t = useTranslate()
   const moreLabel = t('bots.panel.more', 'More')
   const { sharing, setSharing, sharingOffered } = useBotPanelSharing()
+  const callLabel = t('bots.panel.call', 'Call {{name}}', { name: bot.name })
+  // The voice app sends jobs through this computer's Orca, so only its own bots can be called.
+  const call = bot.hostId === LOCAL_EXECUTION_HOST_ID ? window.api.botCall : undefined
+  const avatar = parseBotAvatar(bot.avatar)
   return (
     <>
+      {call ? (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost-muted"
+              size="icon-xs"
+              aria-label={callLabel}
+              onClick={() =>
+                void call
+                  .open({
+                    name: bot.name,
+                    mascot: avatar?.kind === 'mascot' ? avatar.id : undefined,
+                    color: bot.avatarColor ?? undefined
+                  })
+                  .catch((error: unknown) => toast.error(botErrorMessage(error)))
+              }
+            >
+              <Phone className="size-3.5" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" sideOffset={4}>
+            {callLabel}
+          </TooltipContent>
+        </Tooltip>
+      ) : null}
       <Tooltip>
         <TooltipTrigger asChild>
           <Button

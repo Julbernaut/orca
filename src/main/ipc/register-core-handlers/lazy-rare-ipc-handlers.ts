@@ -26,7 +26,13 @@ export const BITBUCKET_IPC_CHANNELS = [
 export const EXPORT_IPC_CHANNELS = ['export:html-to-pdf'] as const
 export const FEEDBACK_IPC_CHANNELS = ['feedback:submit'] as const
 
+export const BOT_CALL_IPC_CHANNELS = ['botCall:open'] as const
+
 export function registerLazyRareIpcHandlers(store: Store): void {
+  registerLazyIpcHandleGroup(BOT_CALL_IPC_CHANNELS, async (ipc) => {
+    const { openBotCallWindow } = await import('../../window/bot-call/bot-call-window')
+    ipc.handle('botCall:open', (_event, request) => openBotCallWindow(request))
+  })
   registerLazyIpcHandleGroup(ORCA_UNINSTALL_IPC_CHANNELS, async (ipc) => {
     const { registerOrcaUninstallHandlers } = await import('../orca-uninstall')
     registerOrcaUninstallHandlers(store, ipc)
